@@ -1,0 +1,147 @@
+{
+  "version": 2,
+  "checked": "2026-12",
+  "note": "A readiness guide. Not legal advice and not a compliance certificate.",
+  "sources": ["Saudipedia (SDAIA)", "PwC", "CMS", "Clyde & Co", "DLA Piper", "HFW", "Mayer Brown", "Baker McKenzie"],
+  "frameworks": [
+    {
+      "id": "general",
+      "name": "Governance basics",
+      "kind": "practice",
+      "law": "Common good practice (areas from DAMA-DMBOK). Not a legal rule.",
+      "regulator": "",
+      "appliesTo": "Any table, in any country.",
+      "controls": [
+        { "id": "tabledesc", "group": "Describe it", "check": "tabledesc", "title": "Table described", "why": "People should know what this table is for." },
+        { "id": "described", "group": "Describe it", "check": "described", "title": "Columns described", "why": "Each column needs a meaning, or people will guess." },
+        { "id": "naming", "group": "Describe it", "check": "naming", "title": "Clear column names", "why": "Names like col1 or with spaces cause mistakes later." },
+        { "id": "owner", "group": "Describe it", "check": "owner", "title": "Owner assigned", "why": "Someone must answer for this data." },
+        { "id": "domain", "group": "Describe it", "check": "tag", "words": ["domain", "steward", "team", "department"], "title": "Domain or steward tagged", "why": "Shows which team looks after this data.", "missing": "No domain or steward tag." },
+        { "id": "personal", "group": "Protect it", "check": "personal", "info": true, "title": "Personal data spotted", "why": "Personal data needs extra care. This is a hint from column names only." },
+        { "id": "classified", "group": "Protect it", "check": "classified", "title": "Sensitivity labelled", "why": "People should know how careful to be with this data." },
+        { "id": "access", "group": "Protect it", "check": "access", "title": "Access limited", "why": "Only people who need the data should reach it." },
+        { "id": "retention", "group": "Protect it", "check": "tag", "words": ["retention", "expire", "ttl"], "scope": "table", "title": "Retention set", "ask": "Is there a rule for how long this table's data is kept?", "why": "Data should not be kept forever without a reason.", "missing": "No retention tag." },
+        { "id": "fresh", "group": "Trust it", "check": "fresh", "days": 90, "title": "Updated recently", "why": "Old data that nobody updates is often forgotten." },
+        { "id": "quality", "group": "Trust it", "check": "quality", "title": "Quality checked", "why": "Good governance measures quality, not only paperwork." },
+        { "id": "lineage", "group": "Trust it", "check": "answer", "scope": "table", "title": "Source of the data known", "ask": "Do you know where this table's data comes from? (Databricks can show it as lineage in Catalog.)", "why": "You cannot trust data when its source is a mystery." },
+        { "id": "recovery", "group": "Trust it", "check": "answer", "scope": "table", "title": "Recovery planned", "ask": "Could you restore this table if it were damaged or deleted?", "why": "Check how long old versions are kept." }
+      ]
+    },
+    {
+      "id": "ksa-pdpl",
+      "name": "Saudi PDPL",
+      "law": "Personal Data Protection Law, Royal Decree M/19 (amended by M/148)",
+      "regulator": "SDAIA",
+      "appliesTo": "Organisations that process personal data of people in Saudi Arabia.",
+      "controls": [
+        { "id": "personal", "group": "Know your data", "check": "personal", "info": true, "title": "Personal data spotted", "why": "You need to know where personal data sits before you can protect it. This is a hint from column names only." },
+        { "id": "owner", "group": "Know your data", "check": "owner", "title": "Owner assigned", "why": "Someone must answer for this data." },
+        { "id": "described", "group": "Know your data", "check": "described", "title": "Described and documented", "why": "Records of processing start with knowing what each column holds." },
+        { "id": "ropa", "group": "Know your data", "check": "answer", "scope": "org", "title": "Records of processing kept", "ask": "Do you keep a record of what personal data you process, why, and who receives it?", "why": "The law expects organisations to keep records of their processing." },
+
+        { "id": "basis", "group": "Lawful use", "check": "answer", "scope": "table", "title": "Legal basis for this table", "ask": "Is there a legal basis for using the personal data in this table, such as consent, a contract or a legal duty?", "why": "Consent is the default basis. The other bases are narrower." },
+        { "id": "consent", "group": "Lawful use", "check": "answer", "scope": "org", "title": "Consent recorded and withdrawable", "ask": "Where you rely on consent, do you record it and can people withdraw it?", "why": "Sensitive data needs explicit consent." },
+        { "id": "dpia", "group": "Lawful use", "check": "answer", "scope": "table", "title": "Impact assessment done", "ask": "If this table holds sensitive or high-risk personal data, has an impact assessment been done?", "why": "High-risk processing needs an impact assessment first." },
+
+        { "id": "notice", "group": "People's rights", "check": "answer", "scope": "org", "title": "Privacy notice published", "ask": "Do you have a privacy notice that tells people what you collect and why?", "why": "People have the right to be informed." },
+        { "id": "requests", "group": "People's rights", "check": "answer", "scope": "org", "title": "Requests answered in 30 days", "ask": "Can you answer requests to see, correct or delete someone's data within 30 days?", "why": "The regulation sets 30 days, which can be extended once in some cases." },
+
+        { "id": "access", "group": "Protect it", "check": "access", "title": "Access limited", "why": "Only people who need personal data should reach it." },
+        { "id": "classified", "group": "Protect it", "check": "classified", "title": "Sensitivity labelled", "why": "A tag shows how carefully this table must be handled." },
+        { "id": "retention", "group": "Protect it", "check": "tag", "words": ["retention", "expire", "ttl"], "scope": "table", "title": "Kept only as long as needed", "ask": "Is there a rule for how long this table's personal data is kept?", "why": "Personal data should not be kept longer than its purpose needs.", "missing": "No retention tag." },
+
+        { "id": "processors", "group": "Vendors and staff", "check": "answer", "scope": "org", "title": "Vendors checked", "ask": "Do you choose vendors that handle personal data for you with care, get guarantees from them, and monitor them?", "why": "You stay responsible for data a processor handles for you." },
+        { "id": "training", "group": "Vendors and staff", "check": "answer", "scope": "org", "title": "Staff trained", "ask": "Do staff who handle personal data get training on it?", "why": "Most leaks start with a person, not a system." },
+        { "id": "dpo", "group": "Vendors and staff", "check": "answer", "scope": "org", "title": "Data protection officer named", "ask": "If the rules require you to have a data protection officer, have you named one? Answer N/A if they do not apply to you.", "why": "Only some organisations must appoint one." },
+
+        { "id": "breach", "group": "Incidents and transfers", "check": "answer", "scope": "org", "title": "Breach plan ready", "ask": "Do you have a plan to tell SDAIA within 72 hours of a breach, and to tell the people affected without delay?", "why": "Notice to SDAIA goes through the National Data Governance Platform." },
+        { "id": "transfer", "group": "Incidents and transfers", "check": "answer", "scope": "table", "title": "Transfers abroad allowed", "ask": "If this table's personal data leaves the Kingdom, is the transfer allowed under the transfer rules? Answer N/A if it stays inside.", "why": "Moving personal data out of the Kingdom needs a legal basis." }
+      ]
+    },
+    {
+      "id": "ksa-ndmo",
+      "name": "Saudi NDMO",
+      "law": "National Data Management and Personal Data Protection Standards (15 domains)",
+      "regulator": "NDMO, part of SDAIA",
+      "appliesTo": "Mainly government bodies. Private companies usually follow the PDPL instead.",
+      "controls": [
+        { "id": "classified", "group": "Classify it", "check": "classified", "title": "Data classified", "why": "Every data asset gets a level: Public, Restricted, Secret or Top Secret.", "levels": ["Public", "Restricted", "Secret", "Top Secret"] },
+        { "id": "described", "group": "Classify it", "check": "described", "title": "Described and documented", "why": "A classification register needs the asset listed and described." },
+        { "id": "review", "group": "Classify it", "check": "answer", "scope": "table", "title": "Classification reviewed on a date", "ask": "Does the register show when this table was classified and when it will be reviewed?", "why": "The register keeps the date given and the date to review it." },
+        { "id": "owner", "group": "Govern it", "check": "owner", "title": "Owner assigned", "why": "The data governance domain expects a named owner per asset." },
+        { "id": "personal", "group": "Govern it", "check": "personal", "info": true, "title": "Personal data spotted", "why": "The personal data protection domain starts from knowing where it is. This is a hint from column names only." },
+        { "id": "sharing", "group": "Govern it", "check": "answer", "scope": "table", "title": "Sharing rules in place", "ask": "Are there rules for who may receive this table's data?", "why": "The data sharing domain expects rules for who may receive data." },
+        { "id": "access", "group": "Protect it", "check": "access", "title": "Access limited", "why": "The data security domain expects access by need only." },
+        { "id": "quality", "group": "Protect it", "check": "quality", "title": "Quality checked", "why": "The data quality domain expects quality to be measured." }
+      ]
+    },
+    {
+      "id": "uae",
+      "name": "UAE",
+      "law": "Federal Decree-Law No. 45 of 2021 on Personal Data Protection",
+      "regulator": "UAE Data Office",
+      "appliesTo": "Most personal data in the UAE. Health and bank data have their own laws. DIFC and ADGM have separate rules.",
+      "controls": [
+        { "id": "personal", "group": "Know your data", "check": "personal", "info": true, "title": "Personal data spotted", "why": "You must know what personal data you hold. This is a hint from column names only." },
+        { "id": "described", "group": "Know your data", "check": "described", "title": "Described and documented", "why": "A record of what is processed and why." },
+        { "id": "owner", "group": "Know your data", "check": "owner", "title": "Owner assigned", "why": "A named person responsible for the data." },
+        { "id": "access", "group": "Protect it", "check": "access", "title": "Access limited", "why": "Security measures should match the risk." },
+        { "id": "transfer", "group": "Sending data abroad", "check": "answer", "scope": "table", "title": "Transfers abroad checked", "ask": "If this table's personal data leaves the UAE, have you checked the current transfer rules? Answer N/A if it stays inside.", "why": "The executive regulations may change what is allowed." }
+      ]
+    },
+    {
+      "id": "qatar",
+      "name": "Qatar",
+      "law": "Law No. 13 of 2016 on Personal Data Privacy (PDPPL)",
+      "regulator": "",
+      "appliesTo": "Personal data processed in Qatar.",
+      "controls": [
+        { "id": "personal", "group": "Know your data", "check": "personal", "info": true, "title": "Personal data spotted", "why": "You must know what personal data you hold. This is a hint from column names only." },
+        { "id": "described", "group": "Know your data", "check": "described", "title": "Described and documented", "why": "A record of what is processed and why." },
+        { "id": "owner", "group": "Know your data", "check": "owner", "title": "Owner assigned", "why": "A named person responsible for the data." },
+        { "id": "access", "group": "Protect it", "check": "access", "title": "Access limited", "why": "Data must be protected from misuse." },
+        { "id": "transfer", "group": "Sending data abroad", "check": "answer", "scope": "table", "title": "Transfers abroad checked", "ask": "If this table's personal data leaves Qatar, have you checked the transfer rules? Answer N/A if it stays inside.", "why": "Moving personal data out of Qatar has rules." }
+      ]
+    },
+    {
+      "id": "bahrain",
+      "name": "Bahrain",
+      "law": "Law No. 30 of 2018 (PDPL), with Executive Order 42 of 2022 on transfers",
+      "regulator": "",
+      "appliesTo": "Personal data processed in Bahrain.",
+      "controls": [
+        { "id": "personal", "group": "Know your data", "check": "personal", "info": true, "title": "Personal data spotted", "why": "You must know what personal data you hold. This is a hint from column names only." },
+        { "id": "described", "group": "Know your data", "check": "described", "title": "Described and documented", "why": "A record of what is processed and why." },
+        { "id": "owner", "group": "Know your data", "check": "owner", "title": "Owner assigned", "why": "A named person responsible for the data." },
+        { "id": "access", "group": "Protect it", "check": "access", "title": "Access limited", "why": "Data must be protected from misuse." },
+        { "id": "transfer", "group": "Sending data abroad", "check": "answer", "scope": "table", "title": "Transfers abroad checked", "ask": "If this table's personal data leaves Bahrain, is the destination on Bahrain's approved list? Answer N/A if it stays inside.", "why": "Bahrain keeps a list of countries approved for transfers." }
+      ]
+    },
+    {
+      "id": "kuwait",
+      "name": "Kuwait",
+      "law": "CITRA Decision No. 42 of 2021, Data Privacy Protection Regulation",
+      "regulator": "CITRA",
+      "appliesTo": "Mainly telecom and internet services. Kuwait has no general personal data law.",
+      "controls": [
+        { "id": "personal", "group": "Know your data", "check": "personal", "info": true, "title": "Personal data spotted", "why": "You must know what personal data you hold. This is a hint from column names only." },
+        { "id": "owner", "group": "Know your data", "check": "owner", "title": "Owner assigned", "why": "A named person responsible for the data." },
+        { "id": "access", "group": "Protect it", "check": "access", "title": "Access limited", "why": "Data must be protected from misuse." }
+      ]
+    },
+    {
+      "id": "oman",
+      "name": "Oman",
+      "law": "Sultani Decree No. 6 of 2022 (PDPL)",
+      "regulator": "",
+      "appliesTo": "Personal data processed in Oman. Fully in force since 5 February 2026.",
+      "controls": [
+        { "id": "personal", "group": "Know your data", "check": "personal", "info": true, "title": "Personal data spotted", "why": "You must know what personal data you hold. This is a hint from column names only." },
+        { "id": "described", "group": "Know your data", "check": "described", "title": "Described and documented", "why": "A record of what is processed and why." },
+        { "id": "owner", "group": "Know your data", "check": "owner", "title": "Owner assigned", "why": "A named person responsible for the data." },
+        { "id": "access", "group": "Protect it", "check": "access", "title": "Access limited", "why": "Data must be protected from misuse." },
+        { "id": "transfer", "group": "Sending data abroad", "check": "answer", "scope": "table", "title": "Transfers abroad checked", "ask": "If this table's personal data leaves Oman, have you checked the transfer rules? Answer N/A if it stays inside.", "why": "Moving personal data out of Oman has rules." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "@fontsource-variable/open-sans";
+@import "@fontsource-variable/source-sans-3";
+
+@theme {
+  --font-sans: "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Source Sans 3 Variable", "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .text-xl,
+  .text-2xl,
+  .text-base {
+    font-family: var(--font-display);
+  }
+}
